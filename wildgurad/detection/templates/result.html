@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection Result</title>
+</head>
+<body>
+    <h2>Detection Result</h2>
+    <img src="{{ uploaded_file_url }}" width="400"><br><br>
+    <h3>Detected Animals:</h3>
+    <ul>
+        {% for label in labels %}
+            <li>{{ label }}</li>
+        {% endfor %}
+    </ul>
+    <a href="/">Try another image</a>
+</body>
+</html>

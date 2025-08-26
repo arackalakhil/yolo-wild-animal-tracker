@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WildGuard</title>
+</head>
+<body>
+    <h2>Upload an image for detection</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="image" required>
+        <button type="submit">Detect</button>
+    </form>
+    <a href="/webcam/">Open Webcam Detection</a>
+
+</body>
+</html>
