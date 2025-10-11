@@ -1,0 +1,14 @@
+<h2>Upload an Image for Detection</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="image" required>
+    <button type="submit">Detect</button>
+</form>
+
+{% if uploaded_file_url %}
+    <h3>Results:</h3>
+    <img src="{{ uploaded_file_url }}" width="400">
+    <p>Detected Animals: {{ labels|join:", " }}</p>
+{% endif %}
+
+<a href="{% url 'webcam_page' %}">Go to Live Webcam Detection</a>

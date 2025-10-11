@@ -1,16 +1,168 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>WildGuard</title>
+    <meta charset="UTF-8">
+    <title>WildGuard - AI Animal Detection</title>
+    <style>
+        /* Reset some default styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #7f8c8d;
+            font-size: 1em;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            flex: 1;
+            padding: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .results, #cameraContainer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .results img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .labels {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #e74c3c;
+        }
+
+        #toggleBtn {
+            background-color: #27ae60;
+        }
+
+        #toggleBtn:hover {
+            background-color: #1e8449;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #95a5a6;
+            font-size: 0.9em;
+        }
+
+    </style>
+<script>
+    function toggleCamera() {
+        const camContainer = document.getElementById("cameraContainer");
+        const btn = document.getElementById("toggleBtn");
+
+        if (camContainer.style.display === "none") {
+            camContainer.style.display = "block";
+            btn.innerText = "Turn Camera Off";
+        } else {
+            camContainer.style.display = "none"; // Just hide the display
+            btn.innerText = "Turn Camera On";
+        }
+    }
+</script>
+
 </head>
 <body>
-    <h2>Upload an image for detection</h2>
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        <input type="file" name="image" required>
-        <button type="submit">Detect</button>
-    </form>
-    <a href="/webcam/">Open Webcam Detection</a>
+    <header>
+        <h1>WildGuard</h1>
+        <p>AI-Powered Animal Detection & Safety Alerts</p>
+    </header>
 
+    <div class="container">
+        <!-- Image Upload Section -->
+        <h2>Upload an Image for Detection</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="image" required>
+            <button type="submit">Detect</button>
+        </form>
+
+        {% if uploaded_file_url %}
+        <div class="results">
+            <h3>Detection Results:</h3>
+            <!-- <img src="{{ uploaded_file_url }}" alt="Uploaded Image"> -->
+            <p class="labels">Detected Animals: {{ labels|join:", " }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Webcam Detection Section -->
+        <h2>Live Webcam Detection (Laptop)</h2>
+        <div style="text-align:center; margin-bottom:10px;">
+            <button id="toggleBtn" onclick="toggleCamera()">Turn Camera On</button>
+        </div>
+        <div id="cameraContainer" style="display:none;">
+            <img src="{% url 'webcam' %}" alt="Live Webcam Stream">
+        </div>
+
+        <p style="margin-top:10px; text-align:center; color:#7f8c8d;">
+            Press 'q' on the OpenCV window to quit the local feed.
+        </p>
+    </div>
+
+    <footer>
+        &copy; 2025 WildGuard. All Rights Reserved.
+    </footer>
 </body>
 </html>

@@ -1,0 +1,21 @@
+<h2>Live Webcam Detection</h2>
+<button id="toggleBtn" onclick="toggleCamera()">Turn Camera On</button>
+<div id="cameraContainer" style="display:none; text-align:center; margin-top:10px;">
+    <img id="webcamImg" src="{% url 'webcam_stream' %}" width="800">
+</div>
+
+<script>
+function toggleCamera() {
+    const cam = document.getElementById("webcamImg");
+    const container = document.getElementById("cameraContainer");
+    const btn = document.getElementById("toggleBtn");
+
+    if (container.style.display === "none") {
+        container.style.display = "block";
+        btn.innerText = "Turn Camera Off";
+    } else {
+        container.style.display = "none";
+        btn.innerText = "Turn Camera On";
+    }
+}
+</script>

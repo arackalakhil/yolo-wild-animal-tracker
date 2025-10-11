@@ -1,0 +1,17 @@
+# Ignore a specific file
+config.py
+
+# Ignore all .log files
+*.log
+
+# Ignore a folder
+__pycache__/
+
+# Ignore all files in a folder
+node_modules/
+
+# Ignore all files ending with .env
+*.env
+
+# Ignore everything in a folder except a specific file
+!important_file.txt
